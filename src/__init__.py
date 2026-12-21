@@ -23,5 +23,9 @@ def create_app(config=None):
         app.logger.exception("Unhandled error")
         message = str(e) if app.debug else "Something went wrong"
         return jsonify(error="Internal Server Error", message=message), 500
-
+    
+        if app.config["SCHEDULER_ENABLED"]:
+            from .jobs.scheduler import start_scheduler
+            start_scheduler(app) 
+              
     return app

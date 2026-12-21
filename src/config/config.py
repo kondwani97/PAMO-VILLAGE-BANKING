@@ -166,6 +166,7 @@ class TestingConfig(BaseConfig):
         self.SECRET_KEY = self.SECRET_KEY or "test-secret"
         self.WTF_CSRF_ENABLED = False
         self.SCHEDULER_ENABLED = False
+        self.JOBS_API_KEY = e.get("JOBS_API_KEY", "")
         self.PAYMENT_PROVIDER = "stub"
         self.SMS_PROVIDER = "console"
         self.TEST_DATABASE_URL_RAW = e.get("TEST_DATABASE_URL", "")
